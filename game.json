@@ -1,9 +1,151 @@
 {
-  "gameId": 0,
-  "seed": "",
+  "gameId": 1,
+  "seed": "15yut8k17bn43h",
   "pattern": "line",
-  "points": 0,
-  "active": false,
-  "items": [],
-  "updatedAt": "2026-12-09T17:55:31.713Z"
+  "points": 500000,
+  "active": true,
+  "items": [
+    {
+      "id": 35,
+      "text": "\"Get Dukied on\""
+    },
+    {
+      "id": 36,
+      "text": "\"Shut Up Ferb\""
+    },
+    {
+      "id": 21,
+      "text": "\"Uno Mas\""
+    },
+    {
+      "id": 22,
+      "text": "A kid walks into the room"
+    },
+    {
+      "id": 4,
+      "text": "A short joke at Ferb"
+    },
+    {
+      "id": 38,
+      "text": "Chickie Curses"
+    },
+    {
+      "id": 32,
+      "text": "Chickie gets the kill Ferb wanted"
+    },
+    {
+      "id": 34,
+      "text": "Chickie Smacks Ferb with Paper Towel Roll"
+    },
+    {
+      "id": 42,
+      "text": "Dominikan Pops into Chat"
+    },
+    {
+      "id": 1,
+      "text": "Duke executes the other team in the heli"
+    },
+    {
+      "id": 23,
+      "text": "Eating on stream"
+    },
+    {
+      "id": 40,
+      "text": "Ferb accuses Duke of Hacking"
+    },
+    {
+      "id": 9,
+      "text": "Ferb calls himself a \"car guy\""
+    },
+    {
+      "id": 8,
+      "text": "Ferb's \"top 10\" isn't 10 things"
+    },
+    {
+      "id": 39,
+      "text": "Hot Dog Song"
+    },
+    {
+      "id": 17,
+      "text": "New membership"
+    },
+    {
+      "id": 43,
+      "text": "Passive Puppet pops into Chat"
+    },
+    {
+      "id": 41,
+      "text": "Sam slaps BST"
+    },
+    {
+      "id": 37,
+      "text": "Shad speaks more than 5 words"
+    },
+    {
+      "id": 3,
+      "text": "Someone calls Ferb \"baby carrot\""
+    },
+    {
+      "id": 14,
+      "text": "Someone dies in the first 2 minutes"
+    },
+    {
+      "id": 33,
+      "text": "Someone hurts Sparkles"
+    },
+    {
+      "id": 26,
+      "text": "Squad gets wiped"
+    },
+    {
+      "id": 11,
+      "text": "Tech problem on stream"
+    },
+    {
+      "id": 29,
+      "text": "The streak day number gets mentioned"
+    },
+    {
+      "id": 5,
+      "text": "Visor / bald joke"
+    },
+    {
+      "id": 25,
+      "text": "Win a Warzone match"
+    },
+    {
+      "id": 44,
+      "text": "\"He Has to be Penalized\""
+    },
+    {
+      "id": 45,
+      "text": "\"I Like Anal\""
+    },
+    {
+      "id": 46,
+      "text": "\"MrsRillos Isn't a Horse\""
+    },
+    {
+      "id": 47,
+      "text": "Duke or Shad are in a Horse Race"
+    },
+    {
+      "id": 48,
+      "text": "Chickie says Ferb is Grumpy"
+    },
+    {
+      "id": 49,
+      "text": "Duke Talks to Jaime"
+    },
+    {
+      "id": 50,
+      "text": "Ferb has to take a call"
+    },
+    {
+      "id": 51,
+      "text": "Chickie's Chair slowly sinks"
+    }
+  ],
+  "startedAt": "2026-12-09T20:58:10.689Z",
+  "updatedAt": "2026-12-09T20:58:10.940Z"
 }
