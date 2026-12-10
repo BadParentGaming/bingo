@@ -3,7 +3,7 @@
   "seed": "1k6kn7t51a9r",
   "pattern": "line",
   "points": 500000,
-  "active": true,
+  "active": false,
   "items": [
     {
       "id": 35,
@@ -147,5 +147,5 @@
     }
   ],
   "startedAt": "2026-12-09T23:59:43.617Z",
-  "updatedAt": "2026-12-09T23:59:43.868Z"
+  "updatedAt": "2026-12-10T00:46:25.365Z"
 }
