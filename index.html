@@ -70,14 +70,15 @@
 
     <div class="panel" id="namePanel">
       <form id="nameForm">
-        <input type="text" id="nameInput" placeholder="Your name in chat" autocomplete="off" maxlength="60">
+        <input type="text" id="nameInput" placeholder="Your full @name in chat" autocomplete="off" maxlength="60">
         <button type="submit">Get my card</button>
       </form>
-      <p class="hint">Type your name <b>exactly as it shows in YouTube chat</b>. Your card is tied to that name, and the bot checks it when you type <b>!bingo</b>.</p>
+      <p class="hint"><b>Easiest way: type !card in YouTube chat</b> and open the link it gives you. Your name is already filled in.<br><br>Typing it here? It has to be your <b>full @name from chat, including any numbers</b>. "Duke" and "Duke123" get different cards.</p>
     </div>
 
     <div id="cardPanel" class="panel hidden">
-      <div class="owner">Card for <b id="ownerName"></b></div>
+      <div class="owner">Card for <b id="ownerName"></b> · Code <b id="cardCode"></b></div>
+      <p class="hint">Not your exact YouTube chat name? Type <b>!card</b> in chat and open the link it gives you, or <b>!bingo</b> won't count.</p>
       <div class="letters"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
       <div class="card" id="card"></div>
       <div class="banner win" id="winBanner">🎉 Looks like BINGO! Type <u>!bingo</u> in chat!</div>
@@ -166,12 +167,26 @@ const BINGO = (() => {
 })();
 
 
+// Short code for a card. Same name + same game = same code on the website and in the dock.
+function cardCode(game, name) {
+  const s = game.seed + '#' + BINGO.normName(name); let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h = (h ^ (h >>> 15)) >>> 0;
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let o = '';
+  for (let i = 0; i < 4; i++) { o += A[h % 31]; h = Math.floor(h / 31); }
+  return o;
+}
+
 (() => {
   const $ = id => document.getElementById(id);
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
+  // The !card link carries the viewer's exact chat name (…/bingo/#u=Name), so nothing has to be typed.
+  function linkName() { try { const m = /[#&]u=([^&]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).trim().slice(0, 60) : ''; } catch { return ''; } }
+  if (BINGO.normName(linkName())) store.set('bpgb:name', linkName());
+  window.addEventListener('hashchange', () => { if (BINGO.normName(linkName())) location.reload(); });
   let game = null, name = store.get('bpgb:name', ''), card = null, daubs = new Set();
 
   async function loadGame() {
@@ -197,6 +212,7 @@ const BINGO = (() => {
     daubs = new Set(store.get(daubKey(), []));
     const byId = new Map(game.items.map(i => [i.id, i.text]));
     $('ownerName').textContent = name;
+    $('cardCode').textContent = cardCode(game, name);
     $('card').innerHTML = card.map((id, i) => id === null
       ? `<div class="cell free">FREE</div>`
       : `<div class="cell${daubs.has(i) ? ' daub' : ''}" data-i="${i}"></div>`).join('');
