@@ -1,9 +1,9 @@
 {
-  "gameId": 2,
-  "seed": "1k6kn7t51a9r",
+  "gameId": 3,
+  "seed": "1ru1d9p18lsn71",
   "pattern": "line",
   "points": 500000,
-  "active": false,
+  "active": true,
   "items": [
     {
       "id": 35,
@@ -146,6 +146,6 @@
       "text": "Win a Warzone match"
     }
   ],
-  "startedAt": "2026-12-09T23:59:43.617Z",
-  "updatedAt": "2026-12-10T00:46:25.365Z"
+  "startedAt": "2026-12-12T23:37:17.630Z",
+  "updatedAt": "2026-12-12T23:37:17.858Z"
 }
